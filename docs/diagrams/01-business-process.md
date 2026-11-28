@@ -29,7 +29,7 @@ flowchart LR
   RPC -->|"known tool, bad args"| TERR["result.isError true (no top-level error)"]
   PAGE -.->|"errors only, if DSN set"| SENTRY["Sentry (request, user, breadcrumbs, extra, URL queries removed; error text otherwise sent)"]
   PUSH["push or PR to main"] --> CI["GitHub CI: lint, typecheck, tests with coverage gate, build, security scan (no deploy job)"]
-  PUSH -.->|"separate path"| VDEP["Vercel deploy: CLI, Git link points to old repo [ต้องยืนยัน]"]
+  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link deploys push to main (verified 2026-11-28)"]
 ```
 
 Sources: `components/design-catalogue.tsx`, `lib/works.ts`, `lib/catalogue.ts`, `data/works.json`, `lib/mcp.ts`, `app/api/mcp/route.ts`, `lib/site.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
@@ -42,7 +42,7 @@ Sources: `components/design-catalogue.tsx`, `lib/works.ts`, `lib/catalogue.ts`, 
 - งานที่ผู้เยี่ยมชมเพิ่มอยู่ในเบราว์เซอร์เท่านั้น MCP เห็นเฉพาะงานตัวอย่างใน `data/works.json`
 - Undo หลัง import id เดิมจะเก็บสำเนาที่ import และไม่คืนสถานะก่อนลบ; โฟกัสไม่ย้ายเมื่อเปลี่ยนสถานะแล้วแถวหายจากรายการ (PRODUCT.md §Known limits)
 - `lib/site.ts` ใช้ `NEXT_PUBLIC_SITE_URL` หรือค่าเริ่มต้น `https://design.bookchaowalit.com` สำหรับ metadata, robots, sitemap
-- ไม่มี workflow deploy ใน repo; ตาม PRODUCT.md (2026-10-23) deploy ด้วย Vercel CLI และ Git link ชี้ repo เก่า [ต้องยืนยัน] สถานะวันนี้
+- ไม่มี workflow deploy ใน repo; Vercel Git link ของโปรเจกต์ `bookchaowalit-design-frontend` deploy push ไป `main` (ตรวจผ่าน Vercel API 2026-11-28); production รันตรงกับ `main` HEAD 38d512f (deploy ผ่าน Vercel Git, ตรวจ 2026-11-28)
 
 ## To-Be (จาก docs/UPGRADE-PLAN.md §Backlog และ PRODUCT.md)
 
@@ -61,12 +61,11 @@ Sources: `docs/UPGRADE-PLAN.md` (P1 canonical domain, P2 thumbnail and unused de
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | deploy ด้วย CLI และ Git link ชี้ repo เก่า → เชื่อม Vercel Git กับ `devtools-design-web` | decide | owner | `PRODUCT.md` owner action D9 [ต้องยืนยัน] สถานะปัจจุบัน |
+| G1 | deploy ด้วย CLI และ Git link ชี้ repo เก่า → เชื่อม Vercel Git กับ `devtools-design-web` | done | owner | `PRODUCT.md` owner action D9; Vercel API 2026-11-28: project `bookchaowalit-design-frontend` Git link → `bookchaowalit-website/devtools-design-web`, production branch `main` |
 | G2 | ไม่มีรูปประกอบงาน → thumbnail ต่องาน (URL ที่ validate พร้อม provenance) เป็นตัวเลือก | decide | owner | `docs/UPGRADE-PLAN.md` P2 (ขัดกับ PRODUCT.md "No images" จึงต้องให้ owner ยืนยันก่อนเริ่ม) |
 | G3 | `lucide-react` ยังอยู่ใน `package.json` แต่ไม่มี import ใน app, components, lib → ถอด dependency ที่ไม่ใช้ | todo | claude | `docs/UPGRADE-PLAN.md` P2; `package.json` |
 | G4 | ค่า `NEXT_PUBLIC_SITE_URL` บน production ยังไม่ยืนยัน (โค้ดมีค่าเริ่มต้นเป็นโดเมนจริง) → ยืนยัน canonical domain | decide | owner | `docs/UPGRADE-PLAN.md` P1; `lib/site.ts` |
 
 ## Open questions
 
-- Vercel Git link ของโปรเจกต์ `bookchaowalit-design-frontend` ยังชี้ repo เก่าอยู่หรือไม่
 - `NEXT_PUBLIC_SENTRY_DSN` และ `NEXT_PUBLIC_SITE_URL` บน production ตั้งไว้หรือไม่
