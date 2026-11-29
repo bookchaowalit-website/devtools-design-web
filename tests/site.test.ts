@@ -11,6 +11,7 @@ describe("site origin", () => {
 
   it("robots.txt and sitemap.xml use that origin", () => {
     expect(robots()).toMatchObject({ sitemap: `${SITE_URL}/sitemap.xml` });
-    expect(sitemap().map((entry) => entry.url)).toEqual([SITE_URL, `${SITE_URL}/more-projects`]);
+    // the retired /more-projects redirect is not a page, so it stays out of the sitemap
+    expect(sitemap().map((entry) => entry.url)).toEqual([SITE_URL]);
   });
 });
