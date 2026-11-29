@@ -5,7 +5,7 @@ direction, Research), tools and a status (Draft, In review, Approved). Two seed 
 works you add, re-state or remove live in this browser's `localStorage`, with JSON export and import. There are no
 images.
 
-Live: https://design.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://design.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does
 

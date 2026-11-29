@@ -41,11 +41,9 @@ A designer keeping a short list of projects with their tools and review state, a
 ## Live URL and deploy state
 
 - Live: https://design.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-design-frontend` is deployed by CLI only. Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-design-frontend`), so a push to `main` does not deploy. The last production deploy is
-  2026-10-08 (CLI, commit 3265953), which still has the 436px-wide home page at 375: the CVE patch deploy did not run
-  because Vercel's free plan hit its 100-deployments/day limit on 2026-10-23. The coordinator deploys the latest green
-  `main` after the quota resets; reconnecting Vercel Git to this repository is owner action D9.
+- The Vercel project `bookchaowalit-design-frontend` is Git-linked to this repository with production branch `main`,
+  so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). On that date production was main HEAD 38d512f,
+  deployed via Vercel Git. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `devtools-design-web`, org `personal-yu0`); it
   takes effect on the next deploy.
 
